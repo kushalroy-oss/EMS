@@ -1,0 +1,15 @@
+import pool from '../../config/database.js'; 
+
+export const getAllDepartments = async () => {
+  const result = await pool.query(`
+    SELECT 
+      d.id,
+      d.name,
+      d.manager_id,
+      d.created_at,
+      d.updated_at
+    FROM departments d
+    ORDER BY d.id ASC
+  `);
+  return result.rows;
+};
