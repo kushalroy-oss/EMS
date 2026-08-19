@@ -4,6 +4,13 @@ export const EMPLOYMENT_TYPES = ['full_time','part_time','contract','intern']
 export const GENDER_TYPES = ['Male','Female','Other']
 export const AVAILABILITY_STATUSES = ['available','allocated','on_leave','unavailable']
 
+export const skillSchema = Joi.object({
+
+skillId: Joi.number().required().integer().positive(),
+proficiency: Joi.number().required().integer().min(1).max(5)
+
+})
+
 export const createEmployeeSchema = Joi.object({
 
 //Required Fields
@@ -25,7 +32,8 @@ education: Joi.string().optional().trim().allow(''),
 location: Joi.string().optional().trim().allow(''),
 designation: Joi.string().optional().trim().allow(''),
 about: Joi.string().optional().trim().allow(''),
-availabilityStatus: Joi.string().optional().valid(...AVAILABILITY_STATUSES).default('available')
+availabilityStatus: Joi.string().optional().valid(...AVAILABILITY_STATUSES).default('available'),
+skills: Joi.array().items(skillSchema).optional()
 })
 
 export const updateEmployeeSchema = Joi.object({
@@ -46,6 +54,8 @@ education: Joi.string().optional().trim().allow(''),
 location: Joi.string().optional().trim().allow(''),
 designation: Joi.string().optional().trim().allow(''),
 about: Joi.string().optional().trim().allow(''),
-availabilityStatus: Joi.string().optional().valid(...AVAILABILITY_STATUSES)
+availabilityStatus: Joi.string().optional().valid(...AVAILABILITY_STATUSES),
+skills: Joi.array().items(skillSchema).optional()
 
 })
+

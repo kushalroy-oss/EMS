@@ -1,6 +1,8 @@
 import pool from '../../config/database.js'
+import { assignSkilltoEmployee } from '../skill/skill_repository.js';
 
 export const getAllEmployees = async()=>{
+    console.log("hellooo")
     const result = await pool.query(`Select * from employees`);
     return result.rows;
 }
@@ -10,6 +12,7 @@ export const getEmployeebyId = async(id:number)=>{
 }
 
 export const createEmployee = async(data:any)=>{
+   
     const checkEmail = await pool.query(`Select * from employees where company_email= $1`,[data.companyEmail]);
     if (checkEmail.rows.length>0)
     {
@@ -65,7 +68,21 @@ export const createEmployee = async(data:any)=>{
 
 
     const result = await pool.query(query, values);
-    return result.rows[0];
+    const newEmployee = result.rows[0];
+
+
+    if(data.skills && data.skills.length > 0){
+        for(const skill of data.skills)
+        {
+           const skillCheck = await pool.query(`Select id from skills where id = $1 and is_active=true`,[skill.skillId])
+        
+        if(skillCheck.rows.length===0){
+            throw new Error(`Skill with id ${skill.skillId} not found or inactive`)
+        }
+        await assignSkilltoEmployee(newEmployee.id,skill.skillId,skill.proficiency);
+    }
+}
+return newEmployee
 }
 
 export const updateEmployee = async(id:number,data:any)=>{

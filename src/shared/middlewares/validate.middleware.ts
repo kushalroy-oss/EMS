@@ -14,6 +14,7 @@ import { Schema } from 'joi';
  */
 export const validate = (schema: Schema) => {
     return (req: Request, res: Response, next: NextFunction) => {
+        console.log('Validation Middleware: Validating request body against schema...');
         // Validate the request body against the schema
         const { error } = schema.validate(req.body, {
             abortEarly: false,    // Return ALL errors, not just the first one

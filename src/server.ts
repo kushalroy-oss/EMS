@@ -3,6 +3,8 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import departmentRoutes from './features/departments/department_routes.js';
 import employeeRoutes from './features/employee/employee_routes.js';
+import skillRoutes from './features/skill/skill_routes.js'
+import clientRoutes from './features/client/client_routes.js'
 import { errorHandler } from './shared/middlewares/errorHandler.js';
 
 dotenv.config();
@@ -17,6 +19,8 @@ app.use(express.json());
 // Routes
 app.use('/api/departments', departmentRoutes);
 app.use('/api/employees',employeeRoutes);
+app.use('/api/skills',skillRoutes)
+app.use('/api/clients',clientRoutes)
 
 
 

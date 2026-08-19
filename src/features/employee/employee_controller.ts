@@ -4,6 +4,7 @@ import { sendSuccess } from '../../shared/utils/responseHandler.js';
 
 
 export const getAllEmployees = async (req: Request, res: Response) => {
+    console.log("getAllEmployees called");
     const employees = await employeeService.getAllEmployees();
     sendSuccess(res, employees, 'Employees fetched successfully');
 };
@@ -29,6 +30,7 @@ export const getEmployeebyId = async (req: Request, res: Response) => {
 
 
 export const createEmployee = async (req: Request, res: Response) => {
+    console.log("hello")
     const employeeData = req.body;
 
     // Basic validations

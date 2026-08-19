@@ -39,7 +39,14 @@ export interface CreateEmployeeDTO {
     designation?: string;          // Optional
     about?: string;                // Optional
     hireDate: Date | string;       // Required
+    skills?: EmployeeSkillInput[]
 }
+
+export interface EmployeeSkillInput{
+    skillId:number;
+    proficiency:number;
+}
+
 
 export interface UpdateEmployeeDTO {
     departmentId?: number | null;
@@ -59,4 +66,6 @@ export interface UpdateEmployeeDTO {
     about?: string;
     hireDate?: Date | string;
     availabilityStatus?: string;
+    skills?: EmployeeSkillInput[];
 }
+
