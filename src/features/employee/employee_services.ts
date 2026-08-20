@@ -195,3 +195,21 @@ RETURNING *`;
 const result = await pool.query(query, values);
 return result.rows[0];
 }
+
+export const getEmployeeSkills = async (employeeId: number) => {
+    const result = await pool.query(
+        `SELECT 
+            es.id,
+            es.skill_id as "skillId",
+            es.proficiency,
+            s.name as "skillName",
+            s.category as "skillCategory",
+            s.description as "skillDescription"
+        FROM employee_skills es
+        JOIN skills s ON es.skill_id = s.id
+        WHERE es.employee_id = $1
+        ORDER BY s.name ASC`,
+        [employeeId]
+    );
+    return result.rows;
+};

@@ -85,3 +85,26 @@ export const updateEmployee = async (req: Request, res: Response) => {
         });
     }
 }
+
+export const getEmployeeSkills = async(req:Request,res:Response)=>{
+    const id = Number(req.params.id)
+
+    if(isNaN(id) || !Number.isInteger(id) || id<=0){
+        return res.status(400).json({
+            success:false,
+            message:'Invalid employee ID'
+        });
+    }
+
+    const employee= await employeeService.getEmployeebyId(id);
+    if(!employee){
+        return res.status(404).json({
+            success:false,
+            message:'Employee not found'
+        });
+    }
+
+    const skills = await employeeService.getEmployeeSkills(id);
+    sendSuccess(res,skills,'Employee skills fetched successfully');
+}
+
