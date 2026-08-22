@@ -6,6 +6,8 @@ import employeeRoutes from './features/employee/employee_routes.js';
 import skillRoutes from './features/skill/skill_routes.js'
 import clientRoutes from './features/client/client_routes.js'
 import { errorHandler } from './shared/middlewares/errorHandler.js';
+import attendanceRoutes from './features/attendance/attendance_routes.js';
+import leaveRoutes from './features/leaves/leaves_routes.js';
 
 dotenv.config();
 
@@ -21,7 +23,8 @@ app.use('/api/departments', departmentRoutes);
 app.use('/api/employees',employeeRoutes);
 app.use('/api/skills',skillRoutes)
 app.use('/api/clients',clientRoutes)
-
+app.use('/api/attendance', attendanceRoutes);
+app.use('/api/leaves', leaveRoutes)
 
 
 // Health check

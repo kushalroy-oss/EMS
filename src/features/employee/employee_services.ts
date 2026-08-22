@@ -11,79 +11,86 @@ export const getEmployeebyId = async(id:number)=>{
     return result.rows[0]||null;
 }
 
-export const createEmployee = async(data:any)=>{
-   
-    const checkEmail = await pool.query(`Select * from employees where company_email= $1`,[data.companyEmail]);
-    if (checkEmail.rows.length>0)
-    {
-        throw new Error('Employee with this email already exists');
+export const createEmployee = async (data: any) => {
+    const errors: string[] = [];
+
+    // Check email
+    const checkEmail = await pool.query(
+        `SELECT id FROM employees WHERE company_email = $1`,
+        [data.companyEmail]
+    );
+    if (checkEmail.rows.length > 0) {
+        errors.push('Employee with this email already exists');
     }
 
-    const checkNumber = await pool.query(`Select * from employees where employee_number= $1`,[data.employeeNumber]);
-    if (checkNumber.rows.length>0)
-    {
-        throw new Error('Employee with this number already exists');
+    // Check employee number
+    const checkNumber = await pool.query(
+        `SELECT id FROM employees WHERE employee_number = $1`,
+        [data.employeeNumber]
+    );
+    if (checkNumber.rows.length > 0) {
+        errors.push('Employee with this number already exists');
     }
 
+    // Check Aadhar
+    const checkAadhar = await pool.query(
+        `SELECT id FROM employees WHERE aadhar = $1`,
+        [data.aadhar]
+    );
+    if (checkAadhar.rows.length > 0) {
+        errors.push('Employee with this Aadhar already exists');
+    }
+
+    // Check PAN
+    const checkPan = await pool.query(
+        `SELECT id FROM employees WHERE pan = $1`,
+        [data.pan]
+    );
+    if (checkPan.rows.length > 0) {
+        errors.push('Employee with this PAN already exists');
+    }
+
+    // If any errors, throw them all together
+    if (errors.length > 0) {
+        const error = new Error(errors.join('; '));
+        (error as any).statusCode = 400;
+        throw error;
+    }
+
+    // Proceed with insertion (same query as before)
     const query = `
         INSERT INTO employees (
-            department_id,        
-            employee_number,      
-            company_email,        
-            employment_type,      
-            first_name,           
-            last_name,            
-            date_of_birth,        
-            aadhar,
-            pan,
-            education,
-            phone,
-            gender,
-            location,
-            designation,
-            about,
-            hire_date             
+            department_id, employee_number, company_email, employment_type,
+            first_name, last_name, date_of_birth, aadhar, pan,
+            education, phone, gender, location, designation, about, hire_date
         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
         RETURNING *
     `;
 
     const values = [
-    data.departmentId || null, 
-    data.employeeNumber,         
-    data.companyEmail,         
-    data.employmentType,         
-    data.firstName,                 
-    data.lastName,         
-    data.dateOfBirth,              
-    data.aadhar,                
-    data.pan,                
-    data.education || null,         
-    data.phone,                 
-    data.gender,                 
-    data.location || null,         
-    data.designation || null,      
-    data.about || null,         
-    data.hireDate                   
-];
-
+        data.departmentId || null,
+        data.employeeNumber,
+        data.companyEmail,
+        data.employmentType,
+        data.firstName,
+        data.lastName,
+        data.dateOfBirth,
+        data.aadhar,
+        data.pan,
+        data.education || null,
+        data.phone,
+        data.gender,
+        data.location || null,
+        data.designation || null,
+        data.about || null,
+        data.hireDate
+    ];
 
     const result = await pool.query(query, values);
     const newEmployee = result.rows[0];
 
-
-    if(data.skills && data.skills.length > 0){
-        for(const skill of data.skills)
-        {
-           const skillCheck = await pool.query(`Select id from skills where id = $1 and is_active=true`,[skill.skillId])
-        
-        if(skillCheck.rows.length===0){
-            throw new Error(`Skill with id ${skill.skillId} not found or inactive`)
-        }
-        await assignSkilltoEmployee(newEmployee.id,skill.skillId,skill.proficiency);
-    }
-}
-return newEmployee
-}
+    return newEmployee;
+};
 
 export const updateEmployee = async(id:number,data:any)=>{
 
